@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles - XiaoHan</title>
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --surface: #ffffff;
+            --primary: #0d1b3e;
+            --accent: #3b6df0;
+            --accent-light: rgba(59,109,240,0.07);
+            --text: #1a1a2e;
+            --text-secondary: #6b7280;
+            --border: rgba(0,0,0,0.06);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== Nav ========== */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        nav .back {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav .back:hover { color: var(--primary); }
+
+        nav .logo {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ========== Page Header ========== */
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== Filter ========== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .filter-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* ========== Article List ========== */
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 48px;
+        }
+
+        .article-item {
+            background: var(--surface);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.15s;
+        }
+
+        .article-item:hover {
+            background: var(--accent-light);
+        }
+
+        .article-item.hidden {
+            display: none;
+        }
+
+        .article-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .article-meta h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .article-meta p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-tag-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .article-tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .article-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .article-date {
+            font-size: 12px;
+            color: #bbb;
+            white-space: nowrap;
+        }
+
+        .article-arrow {
+            color: #ccc;
+            font-size: 14px;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .article-item:hover .article-arrow {
+            transform: translateX(3px);
+            color: var(--accent);
+        }
+
+        /* ========== Empty State ========== */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        .empty-state.show {
+            display: block;
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            text-align: center;
+            padding: 40px 20px 32px;
+            font-size: 12px;
+            color: #bbb;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ========== Mobile ========== */
+        @media (max-width: 640px) {
+            .page { padding: 0 16px; }
+            nav { margin-bottom: 32px; }
+            .page-header h1 { font-size: 22px; }
+            .article-item { padding: 20px 16px; }
+            .article-right { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- Nav -->
+    <nav>
+        <a href="index.html" class="back">&larr; Back</a>
+        <a href="index.html" class="logo">XiaoHan</a>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Articles & Works</h1>
+        <p>记录学习、思考和实际产出</p>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="ai">AI 开发</button>
+        <button class="filter-btn" data-category="quant">量化</button>
+        <button class="filter-btn" data-category="life">生活</button>
+    </div>
+
+    <!-- Article List -->
+    <div class="article-list" id="articleList">
+        <a class="article-item" href="articles/crypto-dca.html" data-category="quant">
+            <div class="article-meta">
+                <h3>我的加密货币定投记录</h3>
+                <p>每周五定投 BTC、ETH、SOL、BNB，公开记录每一笔操作，用时间换成本优势。</p>
+                <div class="article-tag-row">
+                    <span class="article-tag">Crypto</span>
+                    <span class="article-tag">定投</span>
+                </div>
+            </div>
+            <div class="article-right">
+                <span class="article-date">2026-03</span>
+                <span class="article-arrow">&#8594;</span>
+            </div>
+        </a>
+        <a class="article-item" href="articles/ai-homepage.html" data-category="ai">
+            <div class="article-meta">
+                <h3>如何用 AI 搭建自己的个人主页</h3>
+                <p>从零开始，用氛围编程的方式快速搭建一个简约专业的个人主页，记录整个过程和踩过的坑。</p>
+                <div class="article-tag-row">
+                    <span class="article-tag">AI 开发</span>
+                    <span class="article-tag">教程</span>
+                </div>
+            </div>
+            <div class="article-right">
+                <span class="article-date">2026-03</span>
+                <span class="article-arrow">&#8594;</span>
+            </div>
+        </a>
+        <a class="article-item" href="#" data-category="life">
+            <div class="article-meta">
+                <h3>把复杂问题讲成人话：我的方法论</h3>
+                <p>分享我在学习和沟通中总结出的简化表达框架，如何让技术概念变得所有人都能听懂。</p>
+                <div class="article-tag-row">
+                    <span class="article-tag">生活</span>
+                    <span class="article-tag">方法论</span>
+                </div>
+            </div>
+            <div class="article-right">
+                <span class="article-date">2026-02</span>
+                <span class="article-arrow">&#8594;</span>
+            </div>
+        </a>
+        <a class="article-item" href="#" data-category="ai">
+            <div class="article-meta">
+                <h3>机器学习入门笔记：从直觉到公式</h3>
+                <p>用最直白的方式梳理 ML 核心概念，适合和我一样从零开始学习的同学。</p>
+                <div class="article-tag-row">
+                    <span class="article-tag">AI 开发</span>
+                    <span class="article-tag">笔记</span>
+                </div>
+            </div>
+            <div class="article-right">
+                <span class="article-date">2026-01</span>
+                <span class="article-arrow">&#8594;</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">该分类下暂无文章</div>
+
+</div>
+
+<footer>
+    &copy; 2026 XiaoHan &middot; Built with curiosity
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('.filter-btn');
+const articles = document.querySelectorAll('.article-item');
+const list = document.getElementById('articleList');
+const empty = document.getElementById('emptyState');
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Update active button
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const category = btn.dataset.category;
+        let visibleCount = 0;
+
+        articles.forEach(item => {
+            if (category === 'all' || item.dataset.category === category) {
+                item.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                item.classList.add('hidden');
+            }
+        });
+
+        // Toggle empty state
+        list.style.display = visibleCount ? '' : 'none';
+        empty.classList.toggle('show', visibleCount === 0);
+    });
+});
+</script>
+
+</body>
+</html>

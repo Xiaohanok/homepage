@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的加密货币定投记录 - XiaoHan</title>
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --surface: #ffffff;
+            --primary: #0d1b3e;
+            --accent: #3b6df0;
+            --accent-light: rgba(59,109,240,0.07);
+            --text: #1a1a2e;
+            --text-secondary: #6b7280;
+            --border: rgba(0,0,0,0.06);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        nav .back {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav .back:hover { color: var(--primary); }
+
+        nav .logo {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .article-header { margin-bottom: 40px; }
+
+        .article-header .tag-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .article-header .tag {
+            font-size: 11px;
+            padding: 3px 10px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .article-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .article-header .meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .article-header .meta .dot {
+            width: 3px;
+            height: 3px;
+            background: #ccc;
+            border-radius: 50%;
+        }
+
+        .article-body h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 36px 0 16px;
+            letter-spacing: -0.3px;
+        }
+
+        .article-body p {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        .article-body .highlight-box {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+            font-size: 14px;
+            color: var(--primary);
+            line-height: 1.7;
+        }
+
+        .article-body ul {
+            margin: 0 0 20px 20px;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .article-body ul li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .article-body code {
+            background: rgba(0,0,0,0.04);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'SF Mono', Menlo, monospace;
+        }
+
+        /* ========== Table ========== */
+        .data-table-wrapper {
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            white-space: nowrap;
+        }
+
+        .data-table thead {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .data-table th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 10px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+
+        .data-table tfoot {
+            font-weight: 700;
+            background: #f5f6f8;
+        }
+
+        .data-table tfoot td {
+            padding: 12px 16px;
+            border-top: 2px solid var(--border);
+        }
+
+        /* ========== Summary Cards ========== */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .summary-card .coin {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-card .amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cost-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 8px 0 24px;
+        }
+
+        .update-note {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .bottom-nav {
+            margin: 56px 0 0;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-nav a {
+            font-size: 14px;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .bottom-nav a:hover { opacity: 0.7; }
+
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        @media (max-width: 640px) {
+            .page { padding: 0 16px; }
+            nav { margin-bottom: 32px; }
+            .article-header h1 { font-size: 22px; }
+            .article-body h2 { font-size: 18px; }
+            .summary-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <nav>
+        <a href="../articles.html" class="back">&larr; All Articles</a>
+        <a href="../index.html" class="logo">XiaoHan</a>
+    </nav>
+
+    <div class="article-header">
+        <div class="tag-row">
+            <span class="tag">Crypto</span>
+            <span class="tag">定投</span>
+        </div>
+        <h1>我的加密货币定投记录</h1>
+        <div class="meta">
+            <span>XiaoHan</span>
+            <span class="dot"></span>
+            <span>2026-03</span>
+            <span class="dot"></span>
+            <span>持续更新</span>
+        </div>
+    </div>
+
+    <div class="article-body">
+
+        <h2>为什么定投</h2>
+        <p>定投是我选择的一种长期参与加密货币市场的方式 — 不预测涨跌，每周固定时间买入一组主流币种，用时间换成本优势。这篇文章用来记录每一笔操作，公开透明，也算给自己一个纪律约束。</p>
+
+        <div class="highlight-box">
+            策略：每周五定投 BTC、ETH、SOL、BNB 四个币种，固定金额买入，长期持有。
+        </div>
+
+        <h2>当前持仓汇总</h2>
+        <p>截至最近一次定投，累计投入 <span class="cost-badge">1,302 USDT</span></p>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="coin">BTC</div>
+                <div class="amount">0.01088</div>
+            </div>
+            <div class="summary-card">
+                <div class="coin">ETH</div>
+                <div class="amount">0.1229</div>
+            </div>
+            <div class="summary-card">
+                <div class="coin">SOL</div>
+                <div class="amount">1.448</div>
+            </div>
+            <div class="summary-card">
+                <div class="coin">BNB</div>
+                <div class="amount">0.197</div>
+            </div>
+        </div>
+
+        <h2>定投明细</h2>
+        <div class="data-table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>BTC</th>
+                        <th>ETH</th>
+                        <th>SOL</th>
+                        <th>BNB</th>
+                        <th>成本 (USDT)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2026-03-06</td>
+                        <td>0.00417</td>
+                        <td>0.0473</td>
+                        <td>0.556</td>
+                        <td>0.076</td>
+                        <td>500</td>
+                    </tr>
+                    <tr>
+                        <td>2026-03-06</td>
+                        <td>0.00417</td>
+                        <td>0.0474</td>
+                        <td>0.556</td>
+                        <td>0.076</td>
+                        <td>500</td>
+                    </tr>
+                    <tr>
+                        <td>2026-03-13</td>
+                        <td>0.00082</td>
+                        <td>0.0092</td>
+                        <td>0.109</td>
+                        <td>0.014</td>
+                        <td>101</td>
+                    </tr>
+                    <tr>
+                        <td>2026-03-20</td>
+                        <td>0.00084</td>
+                        <td>0.0092</td>
+                        <td>0.110</td>
+                        <td>0.015</td>
+                        <td>101</td>
+                    </tr>
+                    <tr>
+                        <td>2026-03-27</td>
+                        <td>0.00088</td>
+                        <td>0.0098</td>
+                        <td>0.117</td>
+                        <td>0.016</td>
+                        <td>100</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>合计</td>
+                        <td>0.01088</td>
+                        <td>0.1229</td>
+                        <td>1.448</td>
+                        <td>0.197</td>
+                        <td>1,302</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <p class="update-note">* 每周五更新，数据来源于实际交易记录</p>
+
+        <h2>关于卖出</h2>
+        <p>前三年不考虑卖出，纯积累阶段。三年后计划通过多个指标做回测，寻找适合自己的高抛低吸策略。在那之前，定投的纪律就是不动。</p>
+
+        <div class="highlight-box">
+            阶段规划：<br>
+            2026 - 2029：只买不卖，持续定投积累筹码<br>
+            2029 之后：基于回测结果，尝试高抛低吸
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+        <a href="../articles.html">&larr; 返回文章列表</a>
+        <a href="../index.html">回到主页 &rarr;</a>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 XiaoHan &middot; Built with curiosity
+</footer>
+
+</body>
+</html>

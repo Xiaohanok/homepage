@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>如何用 AI 搭建自己的个人主页 - XiaoHan</title>
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --surface: #ffffff;
+            --primary: #0d1b3e;
+            --accent: #3b6df0;
+            --accent-light: rgba(59,109,240,0.07);
+            --text: #1a1a2e;
+            --text-secondary: #6b7280;
+            --border: rgba(0,0,0,0.06);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== Nav ========== */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        nav .back {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav .back:hover { color: var(--primary); }
+
+        nav .logo {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ========== Article Header ========== */
+        .article-header {
+            margin-bottom: 40px;
+        }
+
+        .article-header .tag-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .article-header .tag {
+            font-size: 11px;
+            padding: 3px 10px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .article-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .article-header .meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .article-header .meta .dot {
+            width: 3px;
+            height: 3px;
+            background: #ccc;
+            border-radius: 50%;
+        }
+
+        /* ========== Cover Image ========== */
+        .cover-img {
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .cover-img img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ========== Article Body ========== */
+        .article-body h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 36px 0 16px;
+            letter-spacing: -0.3px;
+        }
+
+        .article-body p {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        .article-body .highlight-box {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+            font-size: 14px;
+            color: var(--primary);
+            line-height: 1.7;
+        }
+
+        .article-body .img-block {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .article-body .img-block img {
+            width: 100%;
+            display: block;
+        }
+
+        .article-body .img-caption {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            padding: 10px;
+            background: var(--surface);
+        }
+
+        .article-body ul {
+            margin: 0 0 20px 20px;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .article-body ul li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .article-body code {
+            background: rgba(0,0,0,0.04);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'SF Mono', Menlo, monospace;
+        }
+
+        /* ========== Bottom Nav ========== */
+        .bottom-nav {
+            margin: 56px 0 0;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-nav a {
+            font-size: 14px;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .bottom-nav a:hover { opacity: 0.7; }
+
+        /* ========== Footer ========== */
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        /* ========== Mobile ========== */
+        @media (max-width: 640px) {
+            .page { padding: 0 16px; }
+            nav { margin-bottom: 32px; }
+            .article-header h1 { font-size: 22px; }
+            .article-body h2 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- Nav -->
+    <nav>
+        <a href="../articles.html" class="back">&larr; All Articles</a>
+        <a href="../index.html" class="logo">XiaoHan</a>
+    </nav>
+
+    <!-- Article Header -->
+    <div class="article-header">
+        <div class="tag-row">
+            <span class="tag">AI 实践</span>
+            <span class="tag">教程</span>
+        </div>
+        <h1>如何用 AI 搭建自己的个人主页</h1>
+        <div class="meta">
+            <span>XiaoHan</span>
+            <span class="dot"></span>
+            <span>2026-03</span>
+            <span class="dot"></span>
+            <span>5 min read</span>
+        </div>
+    </div>
+
+    <!-- Cover -->
+    <div class="cover-img">
+        <img src="../img/yu.jpg" alt="封面图">
+    </div>
+
+    <!-- Body -->
+    <div class="article-body">
+
+        <h2>起因</h2>
+        <p>一直想做一个自己的个人主页，但传统方式需要从零写 HTML/CSS，对我来说门槛有点高、效率也低。直到我开始尝试用 AI 来辅助搭建 — 发现整个过程比想象中快得多。</p>
+
+        <div class="highlight-box">
+            核心思路：把需求用自然语言描述清楚，让 AI 生成代码，然后一轮轮迭代调整，直到满意为止。
+        </div>
+
+        <h2>我的做法</h2>
+        <p>整个过程大概分三步：</p>
+        <ul>
+            <li><strong>第一步：写清楚需求</strong> — 我列了一份简单的 brief，包括页面要给谁看、要展示什么信息、风格偏好等</li>
+            <li><strong>第二步：让 AI 生成第一版</strong> — 把 brief 丢给 AI，它直接输出了一个可预览的 HTML 页面</li>
+            <li><strong>第三步：逐轮迭代</strong> — 看到页面后提出修改意见，比如「头像换成我的图」「加一个微信二维码弹窗」「文章模块拆到独立页面」，每次 AI 都能快速调整</li>
+        </ul>
+
+        <div class="img-block">
+            <img src="../img/yu.jpg" alt="搭建过程截图">
+            <div class="img-caption">用自然语言描述需求，AI 直接生成页面</div>
+        </div>
+
+        <h2>几个感受</h2>
+        <p>这次经历让我对「氛围编程」有了更直观的理解 — 你不需要精通每一行代码，但你得知道自己想要什么，然后用清晰的语言表达出来。AI 是工具，审美和判断力是你的。</p>
+
+        <p>整个主页从零到能看，大概花了不到一个小时。如果你也想试试，建议从一个简单的 brief 开始，不要一次想太多，先做出来再说。</p>
+
+        <div class="highlight-box">
+            总结：先有想法，再有交付。工具会越来越强，但「知道自己要什么」这件事，只有你自己能做。
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <a href="../articles.html">&larr; 返回文章列表</a>
+        <a href="../index.html">回到主页 &rarr;</a>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 XiaoHan &middot; Built with curiosity
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XiaoHan</title>
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --surface: #ffffff;
+            --primary: #0d1b3e;
+            --accent: #3b6df0;
+            --accent-light: rgba(59,109,240,0.07);
+            --text: #1a1a2e;
+            --text-secondary: #6b7280;
+            --border: rgba(0,0,0,0.06);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== Layout ========== */
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== Nav ========== */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        nav .logo {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav .nav-links a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== Hero ========== */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 56px;
+        }
+
+        .hero-avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid var(--border);
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-info h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-info .subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-links a {
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s;
+        }
+
+        .hero-links a:hover { opacity: 0.7; }
+
+        .hero-links a svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ========== Sections ========== */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        /* ========== About Grid ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .about-item {
+            background: var(--surface);
+            padding: 20px 24px;
+        }
+
+        .about-item .label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .about-item .value {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .about-item.span-2 {
+            grid-column: 1 / -1;
+        }
+
+        /* ========== Tags ========== */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--accent-light);
+            color: var(--primary);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        a.tag {
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        a.tag:hover {
+            background: rgba(59,109,240,0.14);
+        }
+
+        /* ========== Highlights ========== */
+        .highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .highlight-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+        }
+
+        .highlight-card .icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .highlight-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .highlight-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ========== Chat ========== */
+        .chat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .chat-header span {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .chat-messages {
+            height: 340px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .chat-messages::-webkit-scrollbar { width: 3px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
+
+        .msg {
+            max-width: 78%;
+            animation: msgIn 0.3s ease;
+        }
+
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg.bot { align-self: flex-start; }
+        .msg.user { align-self: flex-end; }
+
+        .msg .bubble {
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        .msg.bot .bubble {
+            background: var(--bg);
+            color: var(--text);
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg.user .bubble {
+            background: var(--primary);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0 20px 14px;
+        }
+
+        .quick-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .quick-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .chat-input-row {
+            display: flex;
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .chat-input-row input {
+            flex: 1;
+            padding: 9px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 13.5px;
+            outline: none;
+            background: var(--bg);
+            transition: border-color 0.2s;
+        }
+
+        .chat-input-row input:focus {
+            border-color: var(--accent);
+        }
+
+        .chat-input-row button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        .chat-input-row button:hover { opacity: 0.85; }
+
+        /* ========== WeChat Modal ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            animation: modalIn 0.25s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-card .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-card .close-btn:hover { color: #333; }
+
+        .modal-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .modal-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .modal-card img {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .typing-indicator .bubble {
+            display: flex;
+            gap: 5px;
+            padding: 12px 16px;
+        }
+
+        .typing-indicator .dot-anim {
+            width: 5px;
+            height: 5px;
+            background: #aaa;
+            border-radius: 50%;
+            animation: bounce 1.2s infinite;
+        }
+
+        .typing-indicator .dot-anim:nth-child(2) { animation-delay: 0.15s; }
+        .typing-indicator .dot-anim:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            text-align: center;
+            padding: 40px 20px 32px;
+            font-size: 12px;
+            color: #bbb;
+            border-top: 1px solid var(--border);
+            margin-top: 16px;
+        }
+
+        /* ========== Divider Line (subtle tech feel) ========== */
+        .tech-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.15;
+            margin: 48px 0;
+        }
+
+        /* ========== Mobile ========== */
+        @media (max-width: 640px) {
+            .page { padding: 0 16px; }
+
+            nav { margin-bottom: 32px; }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+                margin-bottom: 40px;
+            }
+
+            .hero-links { justify-content: center; }
+
+            .about-grid { grid-template-columns: 1fr; }
+
+            .highlights { grid-template-columns: 1fr; }
+
+            .chat-messages { height: 280px; }
+
+            .msg { max-width: 88%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- Nav -->
+    <nav>
+        <div class="logo">XiaoHan</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="articles.html">Articles</a>
+            <a href="#chat">Chat</a>
+            <a href="https://github.com/Xiaohanok" target="_blank">GitHub</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-avatar">
+            <img src="img/yu.jpg" alt="XiaoHan">
+        </div>
+        <div class="hero-info">
+            <h1>XiaoHan</h1>
+            <p class="subtitle">一个正在学习 AI 应用开发的学生</p>
+            <div class="hero-links">
+                <a href="https://github.com/Xiaohanok" target="_blank">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    GitHub
+                </a>
+                <a href="javascript:void(0)" onclick="openWechat()">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05a6.37 6.37 0 01-.248-1.753c0-3.694 3.327-6.69 7.408-6.69.258 0 .507.025.76.05C16.603 4.616 12.96 2.188 8.691 2.188zm-2.6 4.408c.636 0 1.152.516 1.152 1.152 0 .636-.516 1.152-1.152 1.152S4.94 8.384 4.94 7.748c0-.636.516-1.152 1.152-1.152zm5.202 0c.636 0 1.152.516 1.152 1.152 0 .636-.516 1.152-1.152 1.152-.636 0-1.152-.516-1.152-1.152 0-.636.516-1.152 1.152-1.152zm4.37 4.016c-3.572 0-6.47 2.588-6.47 5.784 0 3.2 2.898 5.784 6.47 5.784.704 0 1.387-.096 2.03-.282a.714.714 0 01.592.083l1.358.794a.272.272 0 00.138.045c.133 0 .241-.108.241-.241 0-.06-.023-.118-.039-.174l-.277-1.054a.5.5 0 01.176-.547C21.904 19.88 22.86 18.17 22.86 16.396c0-3.196-2.898-5.784-6.466-5.784h-.032zm-2.31 3.456c.524 0 .949.425.949.949s-.425.949-.949.949-.949-.425-.949-.949.425-.949.949-.949zm4.632 0c.524 0 .949.425.949.949s-.425.949-.949.949-.949-.425-.949-.949.425-.949.949-.949z"/></svg>
+                    WeChat
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About -->
+    <div class="section" id="about">
+        <div class="section-label">About</div>
+        <div class="about-grid">
+            <div class="about-item">
+                <div class="label">Direction</div>
+                <div class="value">AI 应用开发</div>
+            </div>
+            <div class="about-item">
+                <div class="label">Current Focus</div>
+                <div class="value">机器学习 / 深度学习 / 作品集整理</div>
+            </div>
+            <div class="about-item">
+                <div class="label">Interests</div>
+                <div class="value">
+                    <div class="tags">
+                        <span class="tag">Crypto</span>
+                        <span class="tag">AI</span>
+                        <span class="tag">Film</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-item">
+                <div class="label">Trait</div>
+                <div class="value">喜欢把复杂问题讲成人话</div>
+            </div>
+            <div class="about-item span-2">
+                <div class="label">Skills</div>
+                <div class="value">
+                    <div class="tags">
+                        <span class="tag">算法与数据结构</span>
+                        <span class="tag">机器学习</span>
+                        <span class="tag">深度学习</span>
+                        <span class="tag">意图分析</span>
+                        <span class="tag">复杂问题简化</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tech-line"></div>
+
+    <!-- Highlights -->
+    <div class="section">
+        <div class="section-label">Highlights</div>
+        <div class="highlights">
+            <div class="highlight-card">
+                <div class="icon">~</div>
+                <h3>简化复杂问题</h3>
+                <p>善于把技术概念翻译成所有人都能听懂的语言</p>
+            </div>
+            <div class="highlight-card">
+                <div class="icon">></div>
+                <h3>交付导向</h3>
+                <p>比起空谈更喜欢把东西做出来，注重实际产出</p>
+            </div>
+            <div class="highlight-card">
+                <div class="icon">&</div>
+                <h3>意图分析</h3>
+                <p>擅长理解需求背后真正的意图，找到核心问题</p>
+            </div>
+            <div class="highlight-card">
+                <div class="icon">*</div>
+                <h3>快速学习</h3>
+                <p>通过模仿和实践快速掌握新技术并落地应用</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tech-line"></div>
+
+    <!-- Chat -->
+    <div class="section" id="chat">
+        <div class="section-label">Digital Avatar</div>
+        <div class="chat-box">
+            <div class="chat-header">
+                <div class="status-dot"></div>
+                <span>XiaoHan 的数字分身 · Online</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">
+                    <div class="bubble">Hi! 我是 XiaoHan 的数字分身。你可以问我关于他的任何事情 — 比如他在做什么、有什么作品、怎么联系他。</div>
+                </div>
+            </div>
+            <div class="quick-actions" id="quickQuestions">
+                <button class="quick-btn" onclick="askQuestion('你现在在做什么？')">你现在在做什么？</button>
+                <button class="quick-btn" onclick="askQuestion('你有哪些作品？')">你有哪些作品？</button>
+                <button class="quick-btn" onclick="askQuestion('怎么联系你？')">怎么联系你？</button>
+                <button class="quick-btn" onclick="askQuestion('你擅长什么？')">你擅长什么？</button>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendMessage()">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- WeChat QR Modal -->
+<div class="modal-overlay" id="wechatModal" onclick="closeWechat(event)">
+    <div class="modal-card">
+        <button class="close-btn" onclick="closeWechat(event)">&times;</button>
+        <h3>WeChat</h3>
+        <p>扫码添加我的微信</p>
+        <img src="img/WeChat.JPG" alt="WeChat QR Code">
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 XiaoHan &middot; Built with curiosity
+</footer>
+
+<script>
+// ============================================================
+// 对话历史记录，用于多轮对话上下文
+// ============================================================
+let chatHistory = [];
+
+// 是否正在等待 AI 回复（防止重复发送）
+let isWaiting = false;
+
+// ============================================================
+// 添加一条消息气泡到聊天区
+// text: 消息内容, type: 'user' 或 'bot'
+// 返回气泡元素（用于流式追加文本）
+// ============================================================
+function addMessage(text, type) {
+    const container = document.getElementById('chatMessages');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `msg ${type}`;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    msgDiv.appendChild(bubble);
+    container.appendChild(msgDiv);
+    container.scrollTop = container.scrollHeight;
+    return bubble;
+}
+
+// ============================================================
+// 显示 "正在输入" 动画
+// ============================================================
+function showTyping() {
+    const container = document.getElementById('chatMessages');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'msg bot typing-indicator';
+    msgDiv.id = 'typingIndicator';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = '<div class="dot-anim"></div><div class="dot-anim"></div><div class="dot-anim"></div>';
+    msgDiv.appendChild(bubble);
+    container.appendChild(msgDiv);
+    container.scrollTop = container.scrollHeight;
+}
+
+// ============================================================
+// 移除 "正在输入" 动画
+// ============================================================
+function removeTyping() {
+    const el = document.getElementById('typingIndicator');
+    if (el) el.remove();
+}
+
+// ============================================================
+// 发送消息：调用后端 /api/chat 接口，流式接收 AI 回复
+// ============================================================
+async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.querySelector('.chat-input-row button');
+    const text = input.value.trim();
+    if (!text || isWaiting) return;
+
+    // 显示用户消息
+    addMessage(text, 'user');
+    input.value = '';
+    isWaiting = true;
+
+    // 禁用输入区域，防止重复提交
+    input.disabled = true;
+    sendBtn.disabled = true;
+    sendBtn.style.opacity = '0.5';
+
+    // 隐藏快捷问题按钮
+    document.getElementById('quickQuestions').style.display = 'none';
+
+    // 显示输入中动画
+    showTyping();
+
+    // 设置请求超时（30秒）
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
+
+    try {
+        // 调用后端 API，发送当前消息和历史记录
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: text,
+                history: []
+            }),
+            signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        // 检查响应状态，非 200 则显示错误
+        if (!response.ok) {
+            removeTyping();
+            const statusMsg = response.status === 503
+                ? '服务未就绪，API Key 可能未配置。'
+                : `服务暂时不可用 (${response.status})，请稍后再试。`;
+            addMessage(statusMsg, 'bot');
+            resetChatInput(input, sendBtn);
+            return;
+        }
+
+        // 移除输入动画，创建空的 bot 气泡用于流式填充
+        removeTyping();
+        const bubble = addMessage('', 'bot');
+
+        // 读取 SSE 流式响应
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let fullReply = '';  // 完整回复文本
+        let sseBuffer = '';  // SSE 数据缓冲区，处理不完整的行
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            // 解码二进制流为文本，拼接到缓冲区
+            sseBuffer += decoder.decode(value, { stream: true });
+
+            // 按换行分割，最后一段可能不完整，留到下次
+            const parts = sseBuffer.split('\n');
+            sseBuffer = parts.pop() || '';
+
+            for (const line of parts) {
+                if (!line.startsWith('data: ')) continue;
+
+                try {
+                    const data = JSON.parse(line.slice(6));
+
+                    if (data.content) {
+                        // 追加增量文本到气泡
+                        fullReply += data.content;
+                        bubble.innerHTML = fullReply
+                            .replace(/\n/g, '<br>')
+                            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+                        // 自动滚动到底部
+                        const container = document.getElementById('chatMessages');
+                        container.scrollTop = container.scrollHeight;
+                    }
+                } catch (e) {
+                    // 忽略解析错误（可能是不完整的 JSON）
+                }
+            }
+        }
+
+        // 如果流结束但没有收到任何内容，显示提示
+        if (!fullReply.trim()) {
+            bubble.innerHTML = '抱歉，没有收到有效回复，请重新提问。';
+        }
+
+    } catch (error) {
+        // 网络或接口错误时的降级处理
+        removeTyping();
+        if (error.name === 'AbortError') {
+            addMessage('请求超时了，服务器可能比较忙，请稍后再试。', 'bot');
+        } else {
+            addMessage('网络连接失败，请检查网络后再试。', 'bot');
+        }
+    } finally {
+        clearTimeout(timeoutId);
+        resetChatInput(input, sendBtn);
+    }
+}
+
+// ============================================================
+// 重置输入区域状态
+// ============================================================
+function resetChatInput(input, sendBtn) {
+    isWaiting = false;
+    input.disabled = false;
+    sendBtn.disabled = false;
+    sendBtn.style.opacity = '1';
+    input.focus();
+}
+
+// ============================================================
+// 快捷问题按钮点击
+// ============================================================
+function askQuestion(q) {
+    document.getElementById('chatInput').value = q;
+    sendMessage();
+}
+
+// ============================================================
+// 微信二维码弹窗
+// ============================================================
+function openWechat() {
+    document.getElementById('wechatModal').classList.add('active');
+}
+
+function closeWechat(e) {
+    if (e.target === document.getElementById('wechatModal') || e.target.classList.contains('close-btn')) {
+        document.getElementById('wechatModal').classList.remove('active');
+    }
+}
+</script>
+
+</body>
+</html>
